@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wemeow.ai — Your AI Team</title>
+  <meta name="description" content="wemeow.ai — Your AI team for health, money, learning, and relationships. Four specialized agents that coordinate across your life and connect you with friends.">
+  <meta property="og:title" content="wemeow.ai — Your AI Team. Your Life, Upgraded.">
+  <meta property="og:description" content="A messaging platform where your personal AI agents help you live better and connect with friends who share your goals.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #242836;
+      --border: #2e3345;
+      --text: #e1e4ed;
+      --text-dim: #8b90a5;
+      --accent: #7c6cf0;
+      --accent2: #5b8def;
+      --health: #4ecdc4;
+      --finance: #f0a933;
+      --learn: #7c6cf0;
+      --relationships: #e06c9f;
+      --social: #5b8def;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      min-height: 100vh;
+      padding: 6rem 2rem;
+      padding-top: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-chat {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .headline {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 1rem 0;
+    }
+
+    .subheadline {
+      color: var(--text-dim);
+      font-size: 1.15rem;
+    }
+
+    .scroll-indicator {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── Hero Background Blobs ── */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      animation: blobFloat 20s ease-in-out infinite;
+    }
+
+    .blob-1 {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -100px;
+      left: -100px;
+    }
+
+    .blob-2 {
+      width: 400px;
+      height: 400px;
+      background: var(--health);
+      bottom: -50px;
+      right: 10%;
+      animation-delay: -7s;
+    }
+
+    .blob-3 {
+      width: 350px;
+      height: 350px;
+      background: var(--accent2);
+      top: 30%;
+      right: -50px;
+      animation-delay: -14s;
+      animation-duration: 25s;
+    }
+
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* ── Chat Frame ── */
+    .chat-frame {
+      width: 380px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .chat-header {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--surface2);
+    }
+
+    .chat-title {
+      margin-left: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .chat-body {
+      padding: 1rem;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .chat-msg {
+      padding: 0.6rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      max-width: 90%;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: msgAppear 0.4s ease forwards;
+    }
+
+    .chat-msg.agent {
+      background: var(--surface2);
+      border-left: 3px solid;
+      align-self: flex-start;
+    }
+
+    .chat-msg.user {
+      background: rgba(124, 108, 240, 0.15);
+      align-self: flex-end;
+    }
+
+    .msg-sender {
+      font-weight: 700;
+      font-size: 0.75rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 0.6rem 0.9rem;
+      align-self: flex-start;
+    }
+
+    .typing-indicator span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      animation: typingBounce 1.2s ease-in-out infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .typing-indicator span:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes msgAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-6px); }
+    }
+
+    /* ── Section styles ── */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .section.section-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Bento grid ── */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 1rem;
+    }
+
+    .bento-tall { grid-row: span 2; }
+    .bento-wide { grid-column: span 2; }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      border-top: 3px solid var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card[data-agent="health"] { border-top-color: var(--health); }
+    .bento-card[data-agent="finance"] { border-top-color: var(--finance); }
+    .bento-card[data-agent="learn"] { border-top-color: var(--learn); }
+    .bento-card[data-agent="relationships"] { border-top-color: var(--relationships); }
+
+    .bento-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .bento-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .bento-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .bento-tagline { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .bento-caps {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+
+    .bento-caps li {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      padding: 0.2rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .bento-caps li::before {
+      content: '\2192';
+      position: absolute;
+      left: 0;
+      color: var(--text-dim);
+    }
+
+    .integration-badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      margin-right: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .integration-badge.coming-soon { opacity: 0.6; font-style: italic; }
+
+    /* Mini chat preview — hidden by default, shown on hover */
+    .bento-chat-preview {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.4s ease, max-height 0.4s ease;
+    }
+
+    .bento-card:hover .bento-chat-preview {
+      opacity: 1;
+      max-height: 200px;
+    }
+
+    .mini-msg {
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+    }
+
+    .mini-msg.agent {
+      background: var(--surface2);
+      border-left: 2px solid;
+    }
+
+    .mini-msg.user {
+      background: rgba(124,108,240,0.1);
+      text-align: right;
+      margin-left: 20%;
+    }
+
+    .mini-sender {
+      display: block;
+      font-weight: 700;
+      font-size: 0.7rem;
+      margin-bottom: 0.15rem;
+    }
+
+    /* ── Social grid ── */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .social-card.featured {
+      grid-column: span 3;
+    }
+
+    .social-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.3s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .social-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .social-card p {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+    }
+
+    .social-demo {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    /* Demo messages */
+    .demo-msg {
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+      background: var(--surface);
+    }
+
+    .demo-msg.small { font-size: 0.8rem; }
+
+    .demo-msg.agent-reply {
+      border-left: 3px solid;
+      background: var(--surface2);
+    }
+
+    .demo-sender {
+      display: block;
+      font-weight: 700;
+      font-size: 0.7rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .at-mention {
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(124, 108, 240, 0.15);
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+    }
+
+    /* Demo avatars */
+    .demo-avatars {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .demo-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0f1117;
+    }
+
+    /* Challenge leaderboard */
+    .challenge-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .leaderboard-entry {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0;
+      font-size: 0.8rem;
+    }
+
+    .lb-name {
+      width: 50px;
+      flex-shrink: 0;
+      font-weight: 500;
+      color: var(--text-dim);
+    }
+
+    .leaderboard-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--surface2);
+      overflow: hidden;
+    }
+
+    .leaderboard-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .lb-score {
+      width: 35px;
+      text-align: right;
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* A2A demo */
+    .a2a-demo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .a2a-phone {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+
+    .a2a-phone-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .a2a-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--social);
+      font-size: 0.65rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .a2a-line {
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--health), var(--social));
+      border-radius: 1px;
+      position: relative;
+    }
+
+    .a2a-line::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      background: linear-gradient(90deg, var(--health), var(--social));
+      filter: blur(6px);
+      opacity: 0.5;
+      border-radius: 4px;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2rem;
+      background: rgba(15, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(46, 51, 69, 0.5);
+    }
+
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Timeline ── */
+    .timeline {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--health), var(--finance), var(--relationships), var(--learn));
+    }
+
+    .timeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .timeline-step.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      background: var(--bg);
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .step-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      flex: 1;
+    }
+
+    .step-content h3 {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .step-content p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-tagline {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-signup p {
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    .signup-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .signup-input {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      width: 250px;
+      font-family: inherit;
+    }
+
+    .signup-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .signup-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+
+    .signup-btn:hover { opacity: 0.9; }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-disclaimers {
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-disclaimers p {
+      color: var(--text-dim);
+      font-size: 0.7rem;
+      opacity: 0.6;
+      margin-bottom: 0.2rem;
+    }
+
+    .footer-copy {
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      opacity: 0.5;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+      }
+
+      .headline {
+        font-size: 2rem;
+      }
+
+      .chat-frame {
+        width: 100%;
+        max-width: 380px;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-tall { grid-row: span 1; }
+      .bento-wide { grid-column: span 1; }
+      .bento-chat-preview { opacity: 1; max-height: 200px; }
+
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+      .social-card.featured {
+        grid-column: span 1;
+      }
+      .a2a-demo {
+        flex-direction: column;
+      }
+      .a2a-connector {
+        flex-direction: row;
+      }
+      .a2a-line {
+        width: 2px;
+        height: 30px;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+
+      .signup-row {
+        flex-direction: column;
+        align-items: center;
+      }
+      .signup-input {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <span class="nav-logo">wemeow.ai</span>
+    <div class="nav-links">
+      <a href="#agents">Agents</a>
+      <a href="#social">Social</a>
+      <a href="#how-it-works">How It Works</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="hero-copy">
+      <p class="tagline">While other agents do your office work, we built agents that make your life better.</p>
+      <h1 class="headline">Your AI team. Your community. Your life, upgraded.</h1>
+      <p class="subheadline">wemeow.ai is a messaging platform where your personal AI agents help you live better — health, money, learning, relationships.</p>
+      <p class="scroll-indicator">Scroll to explore &#8595;</p>
+    </div>
+
+    <div class="hero-chat">
+      <div class="chat-frame">
+        <div class="chat-header">
+          <span class="chat-dot"></span>
+          <span class="chat-dot"></span>
+          <span class="chat-dot"></span>
+          <span class="chat-title">wemeow.ai</span>
+        </div>
+        <div class="chat-body" id="hero-chat-body">
+          <!-- Messages injected by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Agents Section ── -->
+  <section id="agents" class="section">
+    <h2 class="section-title">Four agents. One team. Every part of your life, covered.</h2>
+
+    <div class="bento-grid">
+      <!-- Health: spans 2 rows on left -->
+      <div class="bento-card bento-tall" data-agent="health">
+        <div class="bento-icon" style="color: var(--health)">&#9829;</div>
+        <h3 class="bento-name" style="color: var(--health)">Health Agent</h3>
+        <p class="bento-tagline">Your health, in conversation.</p>
+        <ul class="bento-caps">
+          <li>Morning check-ins with recovery scores</li>
+          <li>Meal logging by conversation</li>
+          <li>Personalized recovery insights</li>
+        </ul>
+        <div class="bento-integrations">
+          <span class="integration-badge">Whoop</span>
+          <span class="integration-badge">Garmin</span>
+          <span class="integration-badge">Apple Watch</span>
+        </div>
+        <div class="bento-chat-preview">
+          <div class="mini-msg agent" style="border-left-color: var(--health)">
+            <span class="mini-sender" style="color: var(--health)">Health</span>
+            Your HRV dropped 15% overnight. Recovery is at 52%. A light walk would be ideal today.
+          </div>
+          <div class="mini-msg user">Got it, I'll take it easy.</div>
+        </div>
+      </div>
+
+      <!-- Finance: top right -->
+      <div class="bento-card" data-agent="finance">
+        <div class="bento-icon" style="color: var(--finance)">&#9733;</div>
+        <h3 class="bento-name" style="color: var(--finance)">Finance Agent</h3>
+        <p class="bento-tagline">Your money, understood.</p>
+        <ul class="bento-caps">
+          <li>Spending pattern alerts</li>
+          <li>Savings nudges</li>
+          <li>Budget insights</li>
+        </ul>
+        <div class="bento-integrations">
+          <span class="integration-badge coming-soon">Plaid — coming soon</span>
+        </div>
+        <div class="bento-chat-preview">
+          <div class="mini-msg agent" style="border-left-color: var(--finance)">
+            <span class="mini-sender" style="color: var(--finance)">Finance</span>
+            You've spent $340 on dining out — 60% above usual.
+          </div>
+          <div class="mini-msg user">How's my savings goal?</div>
+        </div>
+      </div>
+
+      <!-- Learn: bottom right -->
+      <div class="bento-card" data-agent="learn">
+        <div class="bento-icon" style="color: var(--learn)">&#9672;</div>
+        <h3 class="bento-name" style="color: var(--learn)">Learn Agent</h3>
+        <p class="bento-tagline">Your growth, guided.</p>
+        <ul class="bento-caps">
+          <li>Study schedule optimization</li>
+          <li>Reading list management</li>
+          <li>Skill progress tracking</li>
+        </ul>
+        <div class="bento-chat-preview">
+          <div class="mini-msg agent" style="border-left-color: var(--learn)">
+            <span class="mini-sender" style="color: var(--learn)">Learn</span>
+            14 of 30 Spanish lessons done this month — on track.
+          </div>
+          <div class="mini-msg user">I finished that economics book.</div>
+        </div>
+      </div>
+
+      <!-- Relationships: full width bottom -->
+      <div class="bento-card bento-wide" data-agent="relationships">
+        <div class="bento-icon" style="color: var(--relationships)">&#9825;</div>
+        <h3 class="bento-name" style="color: var(--relationships)">Relationships Agent</h3>
+        <p class="bento-tagline">Your connections, nurtured.</p>
+        <ul class="bento-caps">
+          <li>Check-in reminders for people who matter</li>
+          <li>Event planning assistance</li>
+          <li>Social goal tracking</li>
+        </ul>
+        <div class="bento-integrations">
+          <span class="integration-badge coming-soon">Calendar — coming soon</span>
+        </div>
+        <div class="bento-chat-preview">
+          <div class="mini-msg agent" style="border-left-color: var(--relationships)">
+            <span class="mini-sender" style="color: var(--relationships)">Relationships</span>
+            You haven't caught up with Marcus in 3 weeks. Want to send a check-in?
+          </div>
+          <div class="mini-msg user">Good call. Plan a dinner with the running group too.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Social Section ── -->
+  <section id="social" class="section">
+    <h2 class="section-title">Connect with friends. Let your agents collaborate.</h2>
+
+    <div class="social-grid">
+      <!-- Featured: @mention -->
+      <div class="social-card featured">
+        <h3>@mention agents in any chat</h3>
+        <p>Type @health, @finance, @learn, or @relationships in any conversation — DM, group, or channel — and your agent jumps in with relevant context.</p>
+        <div class="social-demo">
+          <div class="demo-msg">
+            <span class="demo-sender" style="color: var(--human, #6fcf97)">Sarah</span>
+            Hey, what should we eat tonight? <span class="at-mention">@health</span>
+          </div>
+          <div class="demo-msg agent-reply" style="border-left-color: var(--health)">
+            <span class="demo-sender" style="color: var(--health)">Health Agent</span>
+            Based on your workout today, go protein-heavy — grilled salmon with quinoa would hit your macros perfectly.
+          </div>
+        </div>
+      </div>
+
+      <!-- Group chats -->
+      <div class="social-card">
+        <h3>Group chats where agents participate</h3>
+        <p>Create a group with friends and your agents join the conversation as first-class members.</p>
+        <div class="social-demo">
+          <div class="demo-avatars">
+            <span class="demo-avatar" style="background: var(--human, #6fcf97)">S</span>
+            <span class="demo-avatar" style="background: var(--accent2)">M</span>
+            <span class="demo-avatar" style="background: var(--finance)">J</span>
+            <span class="demo-avatar agent-avatar" style="background: var(--health)">&#9829;</span>
+          </div>
+          <div class="demo-msg small">
+            <span class="demo-sender" style="color: var(--health)">Health Agent</span>
+            Everyone's recovery is above 70% — great day for that group run!
+          </div>
+        </div>
+      </div>
+
+      <!-- Challenges -->
+      <div class="social-card">
+        <h3>Challenges with friends</h3>
+        <p>Start a 30-day sleep challenge. Compete on savings rates. Race to finish a reading list.</p>
+        <div class="social-demo">
+          <div class="challenge-title">30-Day Sleep Challenge</div>
+          <div class="leaderboard-entry">
+            <span class="lb-name">Sarah</span>
+            <div class="leaderboard-bar"><div class="leaderboard-fill" style="width: 92%; background: var(--health)"></div></div>
+            <span class="lb-score">92%</span>
+          </div>
+          <div class="leaderboard-entry">
+            <span class="lb-name">You</span>
+            <div class="leaderboard-bar"><div class="leaderboard-fill" style="width: 85%; background: var(--accent)"></div></div>
+            <span class="lb-score">85%</span>
+          </div>
+          <div class="leaderboard-entry">
+            <span class="lb-name">Marcus</span>
+            <div class="leaderboard-bar"><div class="leaderboard-fill" style="width: 78%; background: var(--accent2)"></div></div>
+            <span class="lb-score">78%</span>
+          </div>
+          <div class="demo-msg small" style="margin-top: 0.5rem; border-left: 2px solid var(--health)">
+            <span class="demo-sender" style="color: var(--health)">Health Agent</span>
+            You're 2 hours ahead of Marcus this week
+          </div>
+        </div>
+      </div>
+
+      <!-- A2A -->
+      <div class="social-card">
+        <h3>Agent teams that work across people</h3>
+        <p>Your agents don't just help you — they coordinate with your coworkers' and teammates' agents to keep the whole team in sync.</p>
+        <div class="social-demo a2a-demo">
+          <div class="a2a-phone">
+            <div class="a2a-phone-label">Your agents</div>
+            <div class="demo-msg small" style="border-left: 2px solid var(--health)">
+              <span class="demo-sender" style="color: var(--health)">Health</span>
+              Team workout plan ready — everyone's recovery is green.
+            </div>
+          </div>
+          <div class="a2a-connector">
+            <div class="a2a-line"></div>
+            <span>A2A</span>
+          </div>
+          <div class="a2a-phone">
+            <div class="a2a-phone-label">Teammate's agents</div>
+            <div class="demo-msg small" style="border-left: 2px solid var(--relationships)">
+              <span class="demo-sender" style="color: var(--relationships)">Relationships</span>
+              Confirmed — Marcus and Sarah are in for Thursday's session.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works Section ── -->
+  <section id="how-it-works" class="section">
+    <h2 class="section-title">Five steps to your AI-powered life.</h2>
+
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="step-number" style="border-color: var(--accent); color: var(--accent)">1</div>
+        <div class="step-content">
+          <h3>Sign up &amp; meet your team</h3>
+          <p>Create your account. Four agents introduce themselves and ask about your goals.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-number" style="border-color: var(--health); color: var(--health)">2</div>
+        <div class="step-content">
+          <h3>Connect your data</h3>
+          <p>Link Whoop, Garmin, or Apple Watch. Works without a wearable too.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-number" style="border-color: var(--finance); color: var(--finance)">3</div>
+        <div class="step-content">
+          <h3>Chat naturally</h3>
+          <p>Tell your agents what you ate, spent, studied, or who you talked to. No forms, no dashboards.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-number" style="border-color: var(--relationships); color: var(--relationships)">4</div>
+        <div class="step-content">
+          <h3>Add friends &amp; teammates</h3>
+          <p>Connect with people. Start challenges. Your agents collaborate via A2A.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-number" style="border-color: var(--learn); color: var(--learn)">5</div>
+        <div class="step-content">
+          <h3>Proactive insights</h3>
+          <p>Your agents reach out when something matters — morning check-ins, budget alerts, study reminders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">wemeow.ai</div>
+        <p class="footer-tagline">Launching 2026</p>
+      </div>
+      <div class="footer-signup">
+        <p>Get early access</p>
+        <div class="signup-row">
+          <input type="email" placeholder="you@email.com" class="signup-input" />
+          <button class="signup-btn">Join Waitlist</button>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="mailto:hello@wemeow.ai">hello@wemeow.ai</a>
+      </div>
+      <div class="footer-disclaimers">
+        <p>Health Agent: Informational only. Not medical advice.</p>
+        <p>Finance Agent: Not financial advice. Consult a licensed financial advisor.</p>
+        <p>Relationships Agent: Not a substitute for professional therapy.</p>
+      </div>
+      <p class="footer-copy">&copy; 2026 wemeow.ai. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const heroMessages = [
+      { type: 'agent', agent: 'Health', color: 'var(--health)', delay: 1000,
+        text: 'Good morning. Recovery at 78% — solid. Deep sleep was above average. A tempo run would be great today.' },
+      { type: 'agent', agent: 'Finance', color: 'var(--finance)', delay: 800,
+        text: "Heads up — 80% of your dining budget used this week. Maybe cook tonight?" },
+      { type: 'user', delay: 600,
+        text: 'Ha, fair. What should I make?' },
+      { type: 'agent', agent: 'Health', color: 'var(--health)', delay: 800,
+        text: 'Grilled chicken with roasted veggies — 550 cal, 42g protein. Want me to log it when you eat?' },
+    ];
+
+    function playChat() {
+      const body = document.getElementById('hero-chat-body');
+      body.innerHTML = '';
+      let totalDelay = 500;
+
+      heroMessages.forEach((msg) => {
+        if (msg.type === 'agent') {
+          setTimeout(() => {
+            const typing = document.createElement('div');
+            typing.className = 'typing-indicator';
+            typing.id = 'typing';
+            typing.innerHTML = '<span></span><span></span><span></span>';
+            body.appendChild(typing);
+            body.scrollTop = body.scrollHeight;
+          }, totalDelay);
+          totalDelay += msg.delay;
+        }
+
+        setTimeout(() => {
+          const existing = document.getElementById('typing');
+          if (existing) existing.remove();
+
+          const div = document.createElement('div');
+          div.className = `chat-msg ${msg.type}`;
+          if (msg.type === 'agent') {
+            div.style.borderLeftColor = msg.color;
+            div.innerHTML = `<div class="msg-sender" style="color:${msg.color}">${msg.agent} Agent</div>${msg.text}`;
+          } else {
+            div.textContent = msg.text;
+          }
+          body.appendChild(div);
+          body.scrollTop = body.scrollHeight;
+        }, totalDelay);
+
+        totalDelay += 1500;
+      });
+
+      setTimeout(playChat, totalDelay + 8000);
+    }
+
+    // Timeline step scroll animation
+    const timelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.timeline-step').forEach(step => {
+      timelineObserver.observe(step);
+    });
+
+    // Section fade-in scroll animation
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('section-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.section').forEach(s => sectionObserver.observe(s));
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(playChat, 1000);
+
+      if (window.innerWidth <= 768) {
+        const cards = document.querySelectorAll('.bento-card');
+        const cardObserver = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              const preview = e.target.querySelector('.bento-chat-preview');
+              if (preview) {
+                preview.style.opacity = '1';
+                preview.style.maxHeight = '200px';
+              }
+            }
+          });
+        }, { threshold: 0.5 });
+        cards.forEach(c => cardObserver.observe(c));
+      }
+    });
+  </script>
+
+</body>
+</html>
